@@ -1,0 +1,1323 @@
+/* =========================================================
+   GLOBAL RESET & BASICS
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+/* =========================================================
+   GENERIC PAGE (PLANNING-STYLE)
+   ========================================================= */
+
+.page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f2fe, #ffffff, #fffbeb);
+  padding: 10px;
+  font-size: 10px; /* small global scale */
+}
+
+.page-inner {
+  max-width: 1024px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.header-main {
+  max-width: 800px;
+}
+
+.header-title {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.header-subtitle {
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 2;
+}
+
+.badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #111827;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Small tags / chips */
+
+.time-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 9px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  font-size: 10.5px;
+  color: #111827;
+}
+
+/* Header controls */
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================================================
+   BUTTONS (GENERIC)
+   ========================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn svg {
+  display: block;
+}
+
+.btn-play {
+  background: #facc15;
+  color: #ffffff;
+}
+
+.btn-play:hover {
+  background: #eab308;
+}
+
+.btn-pause {
+  background: #111827;
+  color: #ffffff;
+}
+
+.btn-pause:hover {
+  background: #000000;
+}
+
+.btn-replay {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.btn-replay:hover {
+  background: #1d4ed8;
+}
+
+/* Buttons (design-phase variants reuse .btn) */
+
+.btn-primary {
+  background: #facc15;
+  color: #111827;
+}
+
+.btn-primary:hover {
+  background: #eab308;
+}
+
+.btn-secondary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background: #1d4ed8;
+}
+
+.btn-ghost {
+  background: #111827;
+  color: #ffffff;
+}
+
+.btn-ghost:hover {
+  background: #000000;
+}
+
+/* =========================================================
+   GENERIC LAYOUT (PLANNING)
+   ========================================================= */
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 12px;
+}
+
+.main-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Gate cards (top row) */
+
+.gate-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 6px 5px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 18px 32px rgba(15, 23, 22, 0.12);
+  font-size: 11px;
+}
+
+/* Developer yellow */
+.card-yellow {
+  border-color: #facc15;
+}
+
+/* Digital platform blue */
+.card-blue {
+  border-color: #3b82f6;
+}
+
+/* Advisory / design green */
+.card-green {
+  border-color: #22c55e;
+}
+
+/* End-user / ops purple */
+.card-purple {
+  border-color: #a855f7;
+}
+
+/* Delivery model amber (distinct from developer yellow) */
+.card-amber {
+  border-color: #fb923c;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card-header-left {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.card-title {
+  padding: 1px 4px;
+  border-radius: 9px;
+  font-size: 0.7rem;
+  font-weight: 450;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.card-title-yellow {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.card-title-blue {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.card-title-green {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.card-title-purple {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+/* Delivery model amber title */
+.card-title-amber {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.card-icon {
+  color: #64748b;
+}
+
+.card-text {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.card-list {
+  margin: 0 0 6px;
+  padding-left: 18px;
+}
+
+.card-list li {
+  margin-bottom: 4px;
+}
+
+.card-detail {
+  margin-bottom: 6px;
+  font-size: 0.65rem;
+  color: #111827;
+}
+
+.card-body {
+  font-size: 0.65rem;
+}
+
+/* Buttons inside cards */
+
+.button-row {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  font-size: 13px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+/* Choice chips (older style – can be reused) */
+.choice-btn-active-bts {
+  background: #fb923c;
+  border-color: #f97316;
+  color: #111827;
+}
+
+.choice-btn-inactive-bts {
+  color: #c2410c;
+}
+
+.choice-btn-active-btr {
+  background: #7c3aed;
+  border-color: #6d28d9;
+  color: #ffffff;
+}
+
+.choice-btn-inactive-btr {
+  color: #6d28d9;
+}
+
+/* Hover detail used in some cards/steps */
+.hover-detail {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+  font-size: 0.7rem;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity 0.25s ease,
+    max-height 0.25s ease,
+    transform 0.25s ease;
+}
+
+.card:hover .hover-detail,
+.step-card:hover .hover-detail {
+  opacity: 1;
+  max-height: 600px;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   NUMBER BADGES
+   ========================================================= */
+
+.badge-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  font-size: 9px;
+  font-weight: 700;
+  border: 1px solid #e5e7eb;
+}
+
+.badge-yellow {
+  background: #fef9c3;
+  color: #854d0e;
+  border-color: #facc15;
+}
+
+.badge-blue {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #3b82f6;
+}
+
+.badge-green {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #22c55e;
+}
+
+.badge-purple {
+  background: #ede9fe;
+  color: #6d28d9;
+  border-color: #a855f7;
+}
+
+.badge-gray {
+  background: #e5e7eb;
+  color: #374151;
+  border-color: #9ca3af;
+}
+
+/* Amber badge (delivery model) */
+.badge-amber {
+  background: #ffedd5;
+  color: #9a3412;
+  border-color: #fb923c;
+}
+
+/* =========================================================
+   STEPS (PLATFORM INTERNAL STEPS)
+   ========================================================= */
+
+.step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 3px;
+  margin-bottom: 8px;
+  padding: 8px 9px;
+  border-radius: 12px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+}
+
+.step-icon {
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid #bfdbfe;
+  background: #ffffff;
+}
+
+.step-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: #111827;
+}
+
+.step-sub {
+  font-size: 0.65rem;
+  color: #4b5563;
+}
+
+/* =========================================================
+   COLUMNS GRID (PLANNING)
+   ========================================================= */
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 2.1fr) minmax(0, 1.4fr) minmax(0, 1.3fr);
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.col-wide {
+  gap: 10px;
+}
+
+/* =========================================================
+   ARROWS
+   ========================================================= */
+
+.arrow-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 4px 0;
+}
+
+.arrow-icon {
+  display: block;
+}
+
+.arrow-yellow {
+  color: #eab308;
+}
+
+.arrow-blue {
+  color: #2563eb;
+}
+
+.arrow-green {
+  color: #22c55e;
+}
+
+.arrow-purple {
+  color: #a855f7;
+}
+
+/* =========================================================
+   OUTCOME STRIP (PLANNING)
+   ========================================================= */
+
+.outcome-strip {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.outcome-text {
+  max-width: 75%;
+}
+
+.outcome-count {
+  color: #4b5563;
+}
+
+/* =========================================================
+   SIDE PANEL (PLANNING)
+   ========================================================= */
+
+.side-panel {
+  width: 280px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 16px;
+}
+
+.side-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  font-size: 11px;
+}
+
+.side-card-soft {
+  background: #f9fafb;
+  border-style: dashed;
+  border-color: #e5e7eb;
+}
+
+.side-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.side-header-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #92400e;
+  font-weight: 500;
+}
+
+.side-header-sub {
+  color: #4b5563;
+}
+
+.side-section {
+  margin-top: 10px;
+}
+
+.layer-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid #fbbf24;
+  background: #fffbeb;
+  color: #92400e;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.io-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.io-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid #d1fae5;
+  background: #ecfdf5;
+  color: #047857;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.io-pill-label {
+  font-weight: 500;
+}
+
+.io-pill-read {
+  border-color: #bae6fd;
+  background: #eff6ff;
+  color: #0369a1;
+}
+
+.io-pill-update {
+  border-color: #c7d2fe;
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.io-pill-active {
+  border-color: #22c55e;
+  background-color: #ecfdf3;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
+}
+
+.side-footnote {
+  margin-top: 10px;
+  padding-top: 6px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 10px;
+  color: #4b5563;
+}
+
+/* =========================================================
+   TOOLTIP – SUPPORTING STANDARDS
+   ========================================================= */
+
+.support-tooltip {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  max-width: 460px;
+  white-space: normal;
+  word-break: break-word;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+}
+
+.support-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #111827;
+}
+
+.support-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.support-list li {
+  margin-bottom: 3px;
+}
+
+.support-type {
+  font-weight: 500;
+  color: #374151;
+}
+
+.support-link {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.support-link:hover {
+  text-decoration: none;
+}
+
+/* =========================================================
+   GUIDANCE PANEL & LEGEND (PLANNING)
+   ========================================================= */
+
+.guidance-panel {
+  margin-top: 12px;
+  margin-bottom: 1.5rem;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #eef2ff;
+  border: 1px solid #e5e7eb;
+  font-size: 0.85rem;
+  color: #111827;
+}
+
+.guidance-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.guidance-body p {
+  margin: 0.1rem 0;
+}
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.legend-pill {
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.legend {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.6rem;
+}
+
+.legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+}
+
+.legend-swatch-developer {
+  background: #facc15;
+}
+
+.legend-swatch-digital {
+  background: #3b82f6;
+}
+
+.legend-swatch-advisory {
+  background: #22c55e;
+}
+
+.legend-swatch-enduser {
+  background: #a855f7;
+}
+
+.legend-swatch-db {
+  background: #f97316;
+}
+
+/* =========================================================
+   DESIGN PHASE – PAGE & HEADER
+   ========================================================= */
+
+.phase-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0f2fe, #ffffff, #fffbeb);
+  padding: 10px;
+  font-size: 10px;
+}
+
+.phase-inner {
+  max-width: 1024px;
+  margin: 0 auto;
+}
+
+.phase-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.header-left {
+  max-width: 800px;
+}
+
+.phase-header h1 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.phase-header p {
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Chips */
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #111827;
+}
+
+.chip-soft {
+  background: #fffbeb;
+  border-color: #fbbf24;
+  color: #92400e;
+}
+
+/* Delivery model toggle */
+
+.delivery-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 0.7rem;
+}
+
+/* Base chip */
+
+.btn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  border: 1px solid transparent;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+/* BTS – purple (for design phase) */
+
+.btn-chip-bts {
+  border-color: #a855f7;
+  color: #6d28d9;
+}
+
+.btn-chip-bts-active {
+  background: #a855f7;
+  border-color: #6d28d9;
+  color: #ffffff;
+}
+
+/* BTR – orange */
+
+.btn-chip-btr {
+  border-color: #f97316;
+  color: #c2410c;
+}
+
+.btn-chip-btr-active {
+  background: #f97316;
+  border-color: #ea580c;
+  color: #111827;
+}
+
+/* =========================================================
+   DESIGN PHASE – GUIDANCE & LEGEND
+   ========================================================= */
+
+.guidance-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.guidance-card,
+.legend-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+  font-size: 0.7rem;
+}
+
+.guidance-card h2,
+.legend-card h2 {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.guidance-card ol {
+  margin: 4px 0 0;
+  padding-left: 16px;
+}
+
+.guidance-card li {
+  margin-bottom: 3px;
+}
+
+.legend-card .legend-grid {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.legend-dev {
+  background: #facc15;
+}
+
+.legend-platform {
+  background: #3b82f6;
+}
+
+.legend-advisory {
+  background: #22c55e;
+}
+
+.legend-users {
+  background: #a855f7;
+}
+
+/* =========================================================
+   DESIGN PHASE – MAIN LAYOUT & COLUMNS
+   ========================================================= */
+
+.phase-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.phase-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phase-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 2.1fr) minmax(0, 1.4fr) minmax(0, 1.3fr);
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.phase-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phase-col-wide {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Side panel */
+
+.phase-side {
+  width: 280px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 16px;
+}
+
+/* =========================================================
+   LOOPS (DESIGN PHASE) – FINAL VERSION
+   ========================================================= */
+
+/* Base loop box */
+
+.loop-box {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  max-width: 100%;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+  font-size: 0.75rem;
+}
+
+.loop-box svg {
+  flex-shrink: 0;
+  color: #f97316;
+}
+
+/* Platform loop (step 15) – soft blue body */
+
+.loop-platform {
+  width: 100%;
+  border: 1px dashed rgba(59, 130, 246, 0.6);
+  background: linear-gradient(
+    135deg,
+    rgba(239, 246, 255, 0.98),
+    rgba(219, 234, 254, 0.98)
+  );
+}
+
+/* Stakeholder loop (step 17) – soft green body */
+
+.loop-stakeholder {
+  width: 100%;
+  border: 1px dashed rgba(22, 163, 74, 0.6);
+  background: linear-gradient(
+    135deg,
+    rgba(240, 253, 250, 0.96),
+    rgba(220, 252, 231, 0.96)
+  );
+}
+
+.loop-title {
+  font-weight: 650;
+  font-size: 0.78rem;
+  margin-bottom: 2px;
+}
+
+.loop-sub {
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: #4b5563;
+}
+
+/* =========================================================
+   DATABASE LAYERS – DESIGN PHASE SIDE PANEL
+   ========================================================= */
+
+.db-layer {
+  margin-top: 8px;
+}
+
+.db-layer-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+  font-weight: 500;
+  font-size: 0.7rem;
+  color: #111827;
+}
+
+.db-layer p {
+  margin: 0;
+  font-size: 0.65rem;
+  color: #4b5563;
+}
+
+.db-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  border: 1px solid #e5e7eb;
+}
+
+.db-tag svg {
+  width: 10px;
+  height: 10px;
+}
+
+.db-tag-read {
+  border-color: #bae6fd;
+  background: #eff6ff;
+  color: #0369a1;
+}
+
+.db-tag-write {
+  border-color: #bbf7d0;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.db-tag-update {
+  border-color: #c7d2fe;
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+.side-list {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  font-size: 0.65rem;
+}
+
+.side-list li {
+  margin-bottom: 4px;
+}
+
+/* =========================================================
+   RESPONSIVE – GENERIC PAGE (PLANNING)
+   ========================================================= */
+
+/* Tablets / small laptops */
+@media (max-width: 800px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .side-panel {
+    position: static;
+    width: 100%;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .gate-grid {
+    grid-template-columns: 1.2fr 1.8fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .phase-layout {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .phase-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .phase-side {
+    position: static;
+    width: 100%;
+  }
+
+  .guidance-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phones and smaller tablets */
+@media (max-width: 640px) {
+  .page-inner,
+  .phase-inner {
+    padding: 5px;
+  }
+
+  .header,
+  .phase-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .header-title {
+    font-size: 1.4rem;
+  }
+
+  .header-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .phase-header h1 {
+    font-size: 1.2rem;
+  }
+
+  .phase-header p {
+    font-size: 0.75rem;
+  }
+
+  .badge-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .header-controls {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .gate-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .layout {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .columns {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .col,
+  .col-wide {
+    width: 100%;
+  }
+
+  .side-panel {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .card {
+    padding: 8px 10px;
+  }
+
+  .card-title {
+    font-size: 0.85rem;
+  }
+
+  .card-text,
+  .card-list li,
+  .step-label,
+  .step-sub {
+    font-size: 0.8rem;
+  }
+
+  .badge-circle {
+    width: 22px;
+    height: 22px;
+    font-size: 0.75rem;
+  }
+
+  .step-card {
+    gap: 6px;
+  }
+
+  .guidance-card,
+  .legend-card {
+    padding: 8px 9px;
+  }
+
+  .phase-cols {
+    gap: 10px;
+  }
+
+  .card-detail,
+  .card-body,
+  .side-list,
+  .db-layer p {
+    font-size: 0.75rem;
+  }
+
+  /* Extra scaling for very small screens */
+  .page-inner,
+  .phase-inner {
+    transform: scale(0.8);
+    transform-origin: top left;
+    width: 125%;
+  }
+}
+
+/* Inline icon helper */
+.inline-icon {
+  margin-right: 4px;
+  vertical-align: text-bottom;
+}
+
+/* Placeholder for reveal-blocks */
+.reveal-block {
+  /* keeps layout spacing consistent if needed */
+}
+
